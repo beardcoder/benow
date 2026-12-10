@@ -4,28 +4,18 @@ import Icon from './Icon.astro';
 
 interface Props {
   link: LinkItem;
-  delay?: number;
-  compact?: boolean;
 }
 
-const { link, delay = 0, compact = false } = Astro.props;
+const { link } = Astro.props;
 const isExternal = link.url.startsWith('http');
-const rel = isExternal ? 'noopener noreferrer' : undefined;
-const target = isExternal ? '_blank' : undefined;
-
-const classes = ['link'];
-if (link.featured && !compact) classes.push('link--featured');
 ---
 
 <a
-  class={classes.join(' ')}
+  class:list={['link', { 'link--featured': link.featured }]}
   href={link.url}
-  target={target}
-  rel={rel}
-  data-reveal
-  data-magnetic
-  style={`--accent: ${link.accent}; --delay: ${delay}ms`}
-  aria-label={`${link.label}${link.sublabel ? ' — ' + link.sublabel : ''}`}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  style={`--accent: ${link.accent}`}
 >
   <span class="link__icon" aria-hidden="true">
     <Icon name={link.icon} />

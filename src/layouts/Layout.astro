@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/schibsted-grotesk';
 import '~/styles/global.css';
 import { profile } from '~/data/profile';
 
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — ${profile.claim}`,
+  title = `${profile.name} — ${profile.claim.join(' ')}`,
   description = profile.tagline,
 } = Astro.props;
 
@@ -27,8 +28,9 @@ const ogImage = profile.ogImage ? new URL(profile.ogImage, Astro.site).toString(
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
-    <meta name="theme-color" content="#08080c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#eeead5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171d19" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -46,14 +48,6 @@ const ogImage = profile.ogImage ? new URL(profile.ogImage, Astro.site).toString(
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Fonts: Fraunces (display, variable) + Inter (UI) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,30..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
 
     <!-- JSON-LD: Person -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({

@@ -7,6 +7,9 @@ interface Props {
 const { name, class: className } = Astro.props;
 ---
 
+{/* Links created in the CMS may carry raw SVG markup instead of an icon name. */}
+{name.trimStart().startsWith('<svg') && <Fragment set:html={name} />}
+
 {name === 'portfolio' && (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />

@@ -1,8 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import type { LinkItem } from '~/data/links';
+import type { LinkCategory, LinkItem } from '~/data/links';
 import Layout from '~/layouts/Layout.astro';
-import Background from '~/components/Background.astro';
 import Hero from '~/components/Hero.astro';
 import LinkCard from '~/components/LinkCard.astro';
 import Footer from '~/components/Footer.astro';
@@ -13,67 +12,29 @@ const links: LinkItem[] = allLinks
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .map((e) => ({ id: e.id, ...e.data } as LinkItem));
 
-const primary = links.filter((l) => l.category === 'primary');
-const social = links.filter((l) => l.category === 'social');
-const connect = links.filter((l) => l.category === 'connect');
-const spirit = links.filter((l) => l.category === 'spirit');
-
-// Stagger delay base in ms — sections enter one after another
-const baseDelay = 900;
-const step = 90;
-let counter = 0;
-const delay = () => baseDelay + step * counter++;
+const categories: LinkCategory[] = ['primary', 'social', 'connect', 'spirit'];
+const groups = categories
+  .map((category) => ({ category, items: links.filter((l) => l.category === category) }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <Layout>
-  <Background />
-
   <main class="shell">
     <Hero />
 
-    <section class="section" aria-label="Wichtigste Wege">
-      <div class="section__head" data-reveal style={`--delay: ${baseDelay - 200}ms`}>
-        <span class="eyebrow">{sections.primary}</span>
-      </div>
-      {primary.map((link) => (
-        <LinkCard link={link} delay={delay()} />
+    <div class="links">
+      {groups.map(({ category, items }) => (
+        <section aria-labelledby={`group-${category}`}>
+          <h2 class="group__title" id={`group-${category}`}>{sections[category]}</h2>
+          <ul class="group__list">
+            {items.map((link) => (
+              <li><LinkCard link={link} /></li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </section>
-
-    <section class="section" aria-label="Soziale Netzwerke">
-      <div class="section__head" data-reveal style={`--delay: ${delay()}ms`}>
-        <span class="eyebrow">{sections.social}</span>
-      </div>
-      <div class="social-row">
-        {social.map((link) => (
-          <LinkCard link={link} delay={delay()} compact />
-        ))}
-      </div>
-    </section>
-
-    <section class="section" aria-label="Kontakt">
-      <div class="section__head" data-reveal style={`--delay: ${delay()}ms`}>
-        <span class="eyebrow">{sections.connect}</span>
-      </div>
-      {connect.map((link) => (
-        <LinkCard link={link} delay={delay()} />
-      ))}
-    </section>
-
-    <section class="section" aria-label="Praxis &amp; Spiel">
-      <div class="section__head" data-reveal style={`--delay: ${delay()}ms`}>
-        <span class="eyebrow">{sections.spirit}</span>
-      </div>
-      {spirit.map((link) => (
-        <LinkCard link={link} delay={delay()} />
-      ))}
-    </section>
+    </div>
 
     <Footer />
   </main>
 </Layout>
-
-<script>
-  import { initInteractions } from '~/scripts/interactions';
-  initInteractions();
-</script>

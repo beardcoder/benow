@@ -4,13 +4,10 @@ import { profile } from '~/data/profile';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer" data-reveal>
+<footer class="footer">
   <p class="footer__statement">{profile.footerStatement}</p>
-  <div class="footer__meta">
-    <span class="footer__mark">
-      <span class="footer__mark-dot"></span>
-      © {year} {profile.name}
-    </span>
+  <p class="footer__meta">
+    <span>© {year} {profile.name}</span>
     <span>{profile.footerVersion ?? 'v 1.0 · still & now'}</span>
-  </div>
+  </p>
 </footer>
