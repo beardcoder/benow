@@ -17,12 +17,12 @@ const isExternal = link.url.startsWith('http');
   rel={isExternal ? 'noopener noreferrer' : undefined}
   style={`--accent: ${link.accent}`}
 >
-  <span class="link__label">{link.label}</span>
-  <span class="link__meta">
-    <span class="link__icon" aria-hidden="true">
-      <Icon name={link.icon} />
-    </span>
-    {link.sublabel && <span>{link.sublabel}</span>}
+  <span class="link__icon" aria-hidden="true">
+    <Icon name={link.icon} />
+  </span>
+  <span class="link__body">
+    <span class="link__label">{link.label}</span>
+    {link.sublabel && <span class="link__sublabel">{link.sublabel}</span>}
   </span>
   <span class="link__arrow" aria-hidden="true">
     <Icon name="arrow" />

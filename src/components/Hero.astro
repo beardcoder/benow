@@ -3,61 +3,32 @@ import { Image } from 'astro:assets';
 import { profile } from '~/data/profile';
 import defaultAvatar from '~/assets/markus.jpg';
 
-const alt = `Portrait von ${profile.name}`;
+const alt = `Porträt von ${profile.name}`;
 ---
 
-<header class="hero">
-  <div class="hero__bar">
-    <span class="hero__name">{profile.name}</span>
-    <span class="hero__meta">
-      <span>@{profile.handle}</span>
-      <span>{profile.location}</span>
-    </span>
-  </div>
-
-  <div class="hero__stage">
-    <div class="hero__figure">
-      {profile.avatar ? (
-        <img
-          src={profile.avatar}
-          alt={alt}
-          width="416"
-          height="416"
-          loading="eager"
-          fetchpriority="high"
-          class="hero__portrait"
-        />
-      ) : (
-        <Image
-          src={defaultAvatar}
-          alt={alt}
-          widths={[416, 832]}
-          sizes="(min-width: 56rem) 26vw, 58vw"
-          format="webp"
-          quality={82}
-          loading="eager"
-          fetchpriority="high"
-          class="hero__portrait"
-        />
-      )}
-    </div>
-
-    <h1 class="hero__claim">
-      {profile.claim.map((line, i) => (
-        <span class="hero__line"><span style={`--i: ${i}`}>{line} </span></span>
-      ))}
+<section class="hero" aria-labelledby="claim">
+  <div class="hero__intro">
+    <p class="hero__name">{profile.name}</p>
+    <h1 class="hero__claim" id="claim" lang="en">
+      {profile.claim.map((line) => <span>{line} </span>)}
     </h1>
   </div>
 
-  <div class="hero__about">
-    <p class="hero__tagline">{profile.tagline}</p>
+  <p class="hero__tagline">{profile.tagline}</p>
 
-    <p class="breath" aria-hidden="true">
-      <svg class="breath__hex" viewBox="0 0 100 100">
-        <polygon points="50,4 89.8,27 89.8,73 50,96 10.2,73 10.2,27" />
-      </svg>
-      <span>Ein</span>
-      <span>Aus</span>
-    </p>
+  <div class="hero__frame">
+    {profile.avatar ? (
+      <img src={profile.avatar} alt={alt} width="416" height="416" fetchpriority="high" />
+    ) : (
+      <Image
+        src={defaultAvatar}
+        alt={alt}
+        widths={[192, 384, 768]}
+        sizes="(min-width: 48rem) min(34vw, 384px), 29vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+    )}
   </div>
-</header>
+</section>

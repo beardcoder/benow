@@ -9,7 +9,6 @@ export interface Profile {
   avatar?: string;
   ogImage?: string;
   footerStatement: string;
-  footerVersion?: string;
   initials: string;
 }
 

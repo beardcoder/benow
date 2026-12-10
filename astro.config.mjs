@@ -76,7 +76,6 @@ export default defineConfig({
                   { label: 'Social-Media-Vorschaubild (OG Image)', name: 'ogImage', widget: 'image', required: false },
                   { label: 'Claim Lines', name: 'claim', widget: 'list' },
                   { label: 'Footer Statement', name: 'footerStatement', widget: 'text' },
-                  { label: 'Footer Versionstext', name: 'footerVersion', widget: 'string', required: false },
                 ],
               },
               {

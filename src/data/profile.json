@@ -2,11 +2,10 @@
   "name": "Markus Sommer",
   "handle": "letsbenow",
   "claim": ["Be present.", "Be powerful.", "Be you."],
-  "tagline": "Webdesigner crafting digital spaces where breath meets code. Bayern-based, globally inspired.",
+  "tagline": "Ich gestalte Websites und engagiere mich im Männerkreis Niederbayern.",
   "location": "Bayern · Deutschland",
   "initials": "MS",
   "avatar": "/media/markus.jpg",
   "ogImage": "/media/markus.jpg",
-  "footerStatement": "Build with love and power in bavaria",
-  "footerVersion": "v 1.0 · still & now"
+  "footerStatement": "In Bayern gebaut."
 }
