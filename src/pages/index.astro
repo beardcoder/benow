@@ -19,8 +19,9 @@ const groups = categories
 ---
 
 <Layout>
-  <main class="shell">
-    <Hero />
+  <Hero />
+
+  <main>
 
     <div class="links">
       {groups.map(({ category, items }) => (
@@ -35,6 +36,7 @@ const groups = categories
       ))}
     </div>
 
-    <Footer />
   </main>
+
+  <Footer />
 </Layout>

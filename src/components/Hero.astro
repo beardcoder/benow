@@ -7,40 +7,47 @@ const alt = `Portrait von ${profile.name}`;
 ---
 
 <header class="hero">
-  <div class="hero__id">
-    {profile.avatar ? (
-      <img
-        src={profile.avatar}
-        alt={alt}
-        width="184"
-        height="184"
-        loading="eager"
-        fetchpriority="high"
-        class="hero__portrait"
-      />
-    ) : (
-      <Image
-        src={defaultAvatar}
-        alt={alt}
-        widths={[184, 368, 552]}
-        sizes="(min-width: 56rem) 184px, 34vw"
-        format="webp"
-        quality={82}
-        loading="eager"
-        fetchpriority="high"
-        class="hero__portrait"
-      />
-    )}
-    <p class="hero__meta">
-      <span class="hero__name">{profile.name}</span>
+  <div class="hero__bar">
+    <span class="hero__name">{profile.name}</span>
+    <span class="hero__meta">
       <span>@{profile.handle}</span>
       <span>{profile.location}</span>
-    </p>
+    </span>
   </div>
 
-  <h1 class="hero__claim">
-    {profile.claim.map((line, i) => <span style={`--i: ${i}`}>{line} </span>)}
-  </h1>
+  <div class="hero__stage">
+    <div class="hero__figure">
+      {profile.avatar ? (
+        <img
+          src={profile.avatar}
+          alt={alt}
+          width="416"
+          height="416"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__portrait"
+        />
+      ) : (
+        <Image
+          src={defaultAvatar}
+          alt={alt}
+          widths={[416, 832]}
+          sizes="(min-width: 56rem) 26vw, 58vw"
+          format="webp"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+          class="hero__portrait"
+        />
+      )}
+    </div>
+
+    <h1 class="hero__claim">
+      {profile.claim.map((line, i) => (
+        <span class="hero__line"><span style={`--i: ${i}`}>{line} </span></span>
+      ))}
+    </h1>
+  </div>
 
   <div class="hero__about">
     <p class="hero__tagline">{profile.tagline}</p>
