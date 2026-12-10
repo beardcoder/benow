@@ -16,8 +16,8 @@
   "dependencies": {
     "@fontsource-variable/big-shoulders-display": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
-    "astro": "^6.4.8",
-    "astro-loader-sveltia-cms": "^0.1.5"
+    "astro": "^7.4.14",
+    "astro-loader-sveltia-cms": "^0.4.0"
   },
   "devDependencies": {
     "wrangler": "^4.105.0"
