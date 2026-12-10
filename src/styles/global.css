@@ -1,22 +1,22 @@
 /* letsbenow — global styles
-   Scandinavian: one linen surface, one typeface, hairlines instead of cards.
-   Palette is sampled from the portrait illustration. Mobile-first.
-   Dark mode follows the system setting. */
+   Poster look: condensed display type, hard edges, thick rules, cut corners
+   and one signal colour on a linen surface. Shares its visual language with
+   mens-circle.de. Mobile-first. Dark mode follows the system setting. */
 
 :root {
   /* Blue channel must stay near the portrait's paper tone (#fdf3d2) so the
      darken blend on .hero__portrait dissolves the image background. */
   --bg: #eeead5;
-  --ink: #1d2620;
+  --ink: #151817;
   --brand: #2d4a33;
-  --muted: #59634f;
-  --line: color-mix(in srgb, var(--ink) 18%, transparent);
-
-  --tint: 45%;
-  --tint-hover: 80%;
+  --muted: #55604c;
+  --signal: #e2491b;
+  --on-signal: #0b0d0c;
   --portrait-blend: darken;
 
+  --rule: 2px solid var(--ink);
   --font: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light dark;
@@ -24,12 +24,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171d19;
-    --ink: #eeead5;
+    --bg: #151817;
+    --ink: #efece6;
     --brand: #a8c59d;
-    --muted: #a1a893;
-    --tint: 28%;
-    --tint-hover: 42%;
+    --muted: #a3a99b;
     /* Darken would erase the portrait on a dark page; show it as a picture
        on its own paper instead. */
     --portrait-blend: normal;
@@ -71,8 +69,8 @@ svg {
 }
 
 ::selection {
-  background: var(--brand);
-  color: var(--bg);
+  background: var(--signal);
+  color: var(--on-signal);
 }
 
 /* Layout */
@@ -96,7 +94,7 @@ svg {
   display: flex;
   align-items: flex-end;
   gap: 1.25rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
 }
 
 .hero__portrait {
@@ -118,16 +116,22 @@ svg {
 }
 
 .hero__name {
-  font-size: 1.125rem;
-  font-weight: 600;
+  padding-bottom: 0.25rem;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
   color: var(--ink);
 }
 
 .hero__claim {
-  font-size: clamp(2.5rem, 14cqi, 5rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  /* 18cqi keeps the longest claim line ("Be powerful.") on one line. */
+  font-size: clamp(3rem, 18cqi, 7.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
   color: var(--brand);
 }
 
@@ -135,7 +139,14 @@ svg {
   display: block;
 }
 
+.hero__about {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .hero__tagline {
+  flex: 1;
   max-width: 40ch;
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -144,27 +155,24 @@ svg {
 /* Breathing cue: hidden unless motion is welcome, see the motion block. */
 .breath {
   display: none;
-  align-items: center;
-  gap: 0.875rem;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-
-.breath__orb {
   flex: none;
-  width: 1rem;
-  height: 1rem;
-  margin: 0.375rem;
-  border-radius: 50%;
-  background: var(--brand);
+  place-items: center;
+  width: clamp(5.5rem, 20cqi, 7.5rem);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.breath__cue {
-  display: grid;
-}
-
-.breath__cue span {
+.breath > * {
   grid-area: 1 / 1;
+}
+
+.breath__hex {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 6;
+  transform: scale(0.8);
 }
 
 /* Link groups */
@@ -175,115 +183,163 @@ svg {
 
 .group__title {
   padding-bottom: 0.625rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .group__list {
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
 }
 
 .group__list li {
-  border-top: 1px solid var(--line);
+  border-bottom: var(--rule);
+}
+
+.group__list li:first-child {
+  border-top: var(--rule);
+}
+
+/* A featured link is a solid block and needs no rules around it. */
+.group__list li:has(.link--featured) {
+  border: 0;
+}
+
+.group__list li:has(.link--featured) + li {
+  margin-top: 0.75rem;
+  border-top: var(--rule);
 }
 
 .link {
+  --notch: 0.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-block: 0.875rem;
+  padding-block: 0.75rem;
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .link:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 3px solid var(--signal);
   outline-offset: 2px;
-  border-radius: 0.375rem;
 }
 
-/* Arch echoes the portrait. The CMS accent is muted into the linen so any
-   colour an editor picks stays calm and keeps the icon readable. */
+.link__icon,
+.link--featured {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%,
+    0 100%
+  );
+}
+
 .link__icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.75rem;
+  width: 3rem;
   height: 3rem;
-  border-radius: 999px 999px 0.375rem 0.375rem;
-  background: color-mix(in oklab, var(--accent, var(--brand)) var(--tint), var(--bg));
-  transition: background-color 200ms;
+  background: var(--ink);
+  color: var(--bg);
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 
 .link__icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  stroke-width: 1.6;
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.8;
 }
 
 .link__body {
   flex: 1;
   display: grid;
+  gap: 0.125rem;
   min-width: 0;
 }
 
 .link__label {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.005em;
 }
 
 .link__sublabel {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
 .link__arrow {
   flex: none;
-  color: var(--muted);
-  transition:
-    transform 200ms var(--ease),
-    color 200ms;
+  transition: transform 200ms var(--ease);
 }
 
 .link__arrow svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2.2;
+}
+
+.link--featured {
+  --notch: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  background: var(--signal);
+  color: var(--on-signal);
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+/* The block clips its own outline, so draw the focus ring inside. */
+.link--featured:focus-visible {
+  outline-color: var(--on-signal);
+  outline-offset: -6px;
+}
+
+.link--featured .link__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--on-signal);
+  color: var(--signal);
+}
+
+.link--featured .link__icon svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.link--featured .link__label {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.link--featured .link__sublabel {
+  color: inherit;
 }
 
 @media (hover: hover) {
   .link:hover .link__icon {
-    background: color-mix(in oklab, var(--accent, var(--brand)) var(--tint-hover), var(--bg));
+    background: var(--signal);
+    color: var(--on-signal);
   }
 
   .link:hover .link__arrow {
-    transform: translate(2px, -2px);
-    color: var(--ink);
+    transform: translate(3px, -3px);
   }
-}
 
-.link--featured {
-  padding-block: 1.125rem;
-}
-
-.link--featured .link__icon {
-  width: 3.25rem;
-  height: 3.625rem;
-}
-
-.link--featured .link__icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.link--featured .link__label {
-  font-size: 1.3125rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  .link--featured:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
 }
 
 /* Footer */
@@ -324,45 +380,48 @@ svg {
   }
 
   .breath {
-    display: flex;
+    display: grid;
   }
 
-  .breath__orb {
-    animation: breathe 11s ease-in-out infinite;
+  /* Four seconds in, six seconds out. */
+  .breath__hex {
+    animation: breathe 10s ease-in-out infinite;
   }
 
-  .breath__cue span {
-    animation: breath-in 11s ease-in-out infinite;
+  .breath span {
+    animation: breath-in 10s ease-in-out infinite;
   }
 
-  .breath__cue span + span {
+  .breath span + span {
     animation-name: breath-out;
   }
 
   @keyframes breathe {
-    50% {
-      transform: scale(1.75);
+    40% {
+      transform: scale(1);
     }
   }
 
   @keyframes breath-in {
-    0%, 45% { opacity: 1; }
-    55%, 100% { opacity: 0; }
+    0%, 36% { opacity: 1; }
+    42%, 96% { opacity: 0; }
+    100% { opacity: 1; }
   }
 
   @keyframes breath-out {
-    0%, 45% { opacity: 0; }
-    55%, 100% { opacity: 1; }
+    0%, 36% { opacity: 0; }
+    42%, 96% { opacity: 1; }
+    100% { opacity: 0; }
   }
 }
 
 /* Desktop: portrait and claim left, links right */
 @media (min-width: 56rem) {
   .shell {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     column-gap: clamp(3rem, 8vw, 7rem);
     align-items: start;
-    max-width: 68rem;
+    max-width: 72rem;
     padding-top: clamp(3rem, 10vh, 6rem);
   }
 

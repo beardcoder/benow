@@ -42,13 +42,15 @@ const alt = `Portrait von ${profile.name}`;
     {profile.claim.map((line, i) => <span style={`--i: ${i}`}>{line} </span>)}
   </h1>
 
-  <p class="hero__tagline">{profile.tagline}</p>
+  <div class="hero__about">
+    <p class="hero__tagline">{profile.tagline}</p>
 
-  <p class="breath" aria-hidden="true">
-    <span class="breath__orb"></span>
-    <span class="breath__cue">
-      <span>einatmen</span>
-      <span>ausatmen</span>
-    </span>
-  </p>
+    <p class="breath" aria-hidden="true">
+      <svg class="breath__hex" viewBox="0 0 100 100">
+        <polygon points="50,4 89.8,27 89.8,73 50,96 10.2,73 10.2,27" />
+      </svg>
+      <span>Ein</span>
+      <span>Aus</span>
+    </p>
+  </div>
 </header>
